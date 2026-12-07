@@ -1,0 +1,93 @@
+{
+  "convergence": {
+    "fixed_40ns": {
+      "max_abs_mV": 225.72303503021197,
+      "peak_i_A": 29.061070280116166,
+      "last_mean_V": 0.9638954121490342
+    },
+    "pi_40ns": {
+      "max_abs_mV": 129.63960181147917,
+      "peak_i_A": 28.865695673451018,
+      "last_mean_V": 1.001558080261436
+    },
+    "fixed_20ns": {
+      "max_abs_mV": 225.3189556341525,
+      "peak_i_A": 29.120315014455056,
+      "last_mean_V": 0.9638811235891764
+    },
+    "pi_20ns": {
+      "max_abs_mV": 129.22351353945461,
+      "peak_i_A": 28.918478311485803,
+      "last_mean_V": 1.0016275356216788
+    },
+    "fixed_10ns": {
+      "max_abs_mV": 225.11832110845342,
+      "peak_i_A": 29.150005834256348,
+      "last_mean_V": 0.9638741778512047
+    },
+    "pi_10ns": {
+      "max_abs_mV": 129.05443133033222,
+      "peak_i_A": 28.947782611435393,
+      "last_mean_V": 1.0016626321704762
+    }
+  },
+  "logic_exhaustive": {
+    "tested": 64,
+    "passed": 64,
+    "definition": "all combinations AI,OC,OV,OT,RESET,Qprev"
+  },
+  "delay_assumptions_not_simulated": [
+    {
+      "comparator_ns_assumed": 50,
+      "latch_ns_assumed": 20,
+      "interlock_ns_assumed": 30,
+      "total_ns_idealized": 100
+    },
+    {
+      "comparator_ns_assumed": 200,
+      "latch_ns_assumed": 50,
+      "interlock_ns_assumed": 100,
+      "total_ns_idealized": 350
+    },
+    {
+      "comparator_ns_assumed": 500,
+      "latch_ns_assumed": 100,
+      "interlock_ns_assumed": 200,
+      "total_ns_idealized": 800
+    }
+  ],
+  "cnn": {
+    "architecture": "Conv1d(3,16,k5)-pool-Conv1d(16,32,k3)-GAP-Dense(16)-Dense(2)",
+    "training_epochs": 24,
+    "train_windows": 800,
+    "holdout_windows": 200,
+    "ood_windows": 200,
+    "parameters": 2386,
+    "mac_per_window": 101344,
+    "train_loss_last": 0.0014115138910710812,
+    "holdout": {
+      "accuracy": 0.99,
+      "TN_FP_FN_TP": [
+        99,
+        1,
+        1,
+        99
+      ]
+    },
+    "noise_shift": {
+      "accuracy": 0.875,
+      "TN_FP_FN_TP": [
+        98,
+        2,
+        23,
+        77
+      ]
+    },
+    "cpu_inference_ms": {
+      "median": 0.06480749999999999,
+      "p95": 0.1581326499999997,
+      "environment": "PyTorch CPU on execution container; NOT RT700/NPU"
+    }
+  },
+  "limitations": "Python ideal switched circuit, software Boolean verification, synthetic sensor data, PyTorch CPU; no LTspice transistor-level run, no NPU deployment, no measured physical trip delay"
+}

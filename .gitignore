@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.mat
+*.pt
+*.zip
+.env*
+src/**/*.csv
+src/**/*.sqlite
+src/**/*.npz

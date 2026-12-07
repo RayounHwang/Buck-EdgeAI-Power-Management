@@ -1,0 +1,12 @@
+TRUTH ai=0 hw=0 -> GYRB=1001 PASS
+TRUTH ai=0 hw=1 -> GYRB=0010 PASS
+TRUTH ai=1 hw=0 -> GYRB=0101 PASS
+TRUTH ai=1 hw=1 -> GYRB=0010 PASS
+SEQ 1 ai=0 hw=0 PASS
+SEQ 2 ai=1 hw=0 PASS
+SEQ 3 ai=1 hw=1 PASS
+SEQ 4 ai=1 hw=0 PASS
+SEQ 5 ai=0 hw=0 PASS
+SEQ 6 ai=0 hw=1 PASS
+LATCH TEST: NOT IMPLEMENTED (release returns to normal)
+TOTAL PASS=10 FAIL=0
